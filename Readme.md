@@ -1,187 +1,118 @@
 🌱 Smart Agriculture Support System
 
-A role-based ASP.NET Core MVC web application designed to help farmers easily access agricultural equipment and labor through a structured request-and-approval system.
-
-⚠️ Note: This system focuses on coordination and resource sharing. It does not include payment integration.
+A role-based ASP.NET Core MVC web application for managing agricultural equipment and labor requests.
 
 📌 Overview
 
-The system connects three types of users:
+This system connects three types of users:
 
-Farmer
-Requests equipment and labor
-Equipment Owner
-Lists equipment and manages rental requests
-Worker
-Offers labor services and responds to hire requests
+👨‍🌾 Farmer – Requests equipment and workers
+🛠️ Equipment Owner – Manages equipment and approvals
+👷 Worker – Provides labor and accepts requests
 
-All interactions are managed through a centralized approval workflow, ensuring transparency and simplicity.
+All actions are handled using a request–approval workflow.
 
 🚀 Features
 👨‍🌾 Farmer
-Browse available equipment (search by name/category)
-Browse workers (search by skills/location)
-Send equipment rental requests
-Send worker hiring requests
+Search equipment by name/category
+Search workers by skills/location
+Send rental & hiring requests
 Track request status (Pending / Approved / Rejected)
 🛠️ Equipment Owner
-Add, edit, delete equipment listings
-View incoming equipment requests
+Add / Edit / Delete equipment
+View incoming requests
 Approve or reject requests
-Track equipment usage history
+View usage history
 👷 Worker
-Create and manage worker profile
-Add skills, experience, and availability
-View incoming hire requests
-Approve or reject requests
+Create profile (skills, experience)
+Manage availability
+Accept/reject hire requests
 View work history
 🔐 Authentication & Roles
-ASP.NET Core Identity (cookie-based authentication)
-Secure login and logout system
-Role-based access control:
+ASP.NET Core Identity
+Role-based login:
 Farmer
 EquipmentOwner
 Worker
-Role is selected during user registration
+Secure login & logout
 🧰 Tech Stack
-Backend: ASP.NET Core 8 MVC (C#)
+Backend: ASP.NET Core 8 MVC
 Database: SQL Server
-ORM: Entity Framework Core (Code-First)
-Authentication: ASP.NET Core Identity
+ORM: Entity Framework Core
 Frontend: Razor Views + Bootstrap 5
-Architecture: MVC Pattern
+Architecture: MVC
 📁 Project Structure
 /Models
-    ApplicationUser
-    Equipment
-    WorkerProfile
-    EquipmentRequest
-    WorkerRequest
-
 /ViewModels
-
 /Controllers
-    AccountController
-    FarmerController
-    EquipmentOwnerController
-    WorkerController
-
 /Views
-
 /Data
-    ApplicationDbContext
-
 /wwwroot
-
 Program.cs
 appsettings.json
 🗄️ Database Design
-ApplicationUser (extends IdentityUser)
-FullName
-Role
-PhoneNumber
-Location
-CreatedAt
-Equipment
-Name
-Description
-Category
-Availability Dates
-Owner Reference
-WorkerProfile
-Skills
-Experience
-Availability
-DailyRate (text only)
-Requests
-EquipmentRequest
-WorkerRequest
-Status: Pending / Approved / Rejected
+ApplicationUser: FullName, Role, Phone, Location
+Equipment: Name, Category, Availability
+WorkerProfile: Skills, Experience
+Requests: Status (Pending / Approved / Rejected)
 ⚙️ Setup & Installation
-1. Clone Repository
+1. Clone Repo
 git clone https://github.com/Thrishack/Smart-Agriculture-support-System.git
 cd Smart-Agriculture-support-System
 2. Configure Database
-
-Edit appsettings.json:
-
 "ConnectionStrings": {
   "DefaultConnection": "Your_SQL_Server_Connection_String"
 }
-3. Apply Migrations
+3. Run Migrations
 dotnet ef migrations add Init
 dotnet ef database update
-4. Run Application
+4. Run Project
 dotnet run
-5. Access in Browser
+5. Open Browser
 https://localhost:5001
-🔄 System Workflow
-User registers and selects a role
-User logs into the system
-Farmer sends request (equipment or worker)
-Equipment Owner / Worker receives request
-Request is approved or rejected
-Status is updated and visible to the farmer
+🔄 Workflow
+User Register → Login → Dashboard
+        ↓
+Farmer Sends Request
+        ↓
+Owner/Worker Receives Request
+        ↓
+Approve / Reject
+        ↓
+Status Updated
 📊 System Flow Diagram
-+------------------+
-|   User Register  |
-| (Select Role)    |
-+--------+---------+
-         |
-         v
-+------------------+
-|     Login        |
-+--------+---------+
-         |
-         v
-+------------------------------+
-|         Dashboard            |
-| (Role-based Access Control)  |
-+--------+---------+-----------+
-         |         |
-         |         |
-         v         v
-+----------------+    +----------------+
-|   Farmer       |    | EquipmentOwner |
-| Send Requests  |    | Manage Equip   |
-+--------+-------+    +--------+-------+
-         |                     |
-         |                     |
-         v                     v
-     +-------------------------------+
-     |     Request Management        |
-     | (Pending / Approve / Reject)  |
-     +---------------+---------------+
-                     |
-                     v
-           +------------------+
-           |  Status Update   |
-           | Visible to User  |
-           +------------------+
-🎨 UI Details
-Responsive design using Bootstrap 5
-Role-based navigation menus
-Razor Tag Helpers for forms
-TempData flash messages for user feedback
+[Register]
+     ↓
+[Login]
+     ↓
+[Dashboard]
+     ↓
+[Farmer Sends Request]
+     ↓
+[Owner/Worker Approves]
+     ↓
+[Status Update]
+🎨 UI
+Bootstrap 5 responsive design
+Role-based navigation
+Razor forms
+Flash messages
 ⚠️ Limitations
-No payment integration
-No admin dashboard
-No notification system (Email/SMS)
+No payment system
+No admin panel
+No notifications
 No real-time updates
 🔮 Future Enhancements
-Payment gateway integration
-Notification system (Email/SMS)
+Payment integration
+Notification system
 Admin dashboard
-Rating & review system
-Mobile application version
-Real-time updates using SignalR
+Ratings & reviews
+Mobile app
+SignalR real-time updates
 📜 License
 
-This project is developed for educational and demonstration purposes only.
+Educational project only.
 
 👨‍💻 Author
 
-GitHub Repository:
-https://github.com/Thrishack/Smart-Agriculture-support-System
-
-If you want, I can also:
+🔗 https://github.com/Thrishack/Smart-Agriculture-support-System
