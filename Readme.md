@@ -126,43 +126,28 @@ Status Updated
      ↓
 [Status Update]
 
-🎨 UI Features
-Bootstrap 5 responsive design
-Role-based navigation
-Razor forms with validation
-Flash messages for feedback
+###  🎨 UI Features
+--Bootstrap 5 responsive design
+--Role-based navigation
+--Razor forms with validation
+--Flash messages for feedback
 
-⚠️ Limitations
-No payment system
-No admin dashboard
-No notifications
-No real-time updates
-🔮 Future Enhancements
-Payment gateway integration
-Notification system (Email/SMS)
-Admin dashboard
-Rating & review system
-Mobile application
-Real-time updates using SignalR
-📜 License
+### ⚠️ Limitations
+--No payment system
+--No admin dashboard
+--No notifications
+--No real-time updates
 
+### 🔮 Future Enhancements
+--Payment gateway integration
+--Notification system (Email/SMS)
+--Admin dashboard
+--Rating & review system
+--Mobile application
+--Real-time updates using SignalR
+
+📜 Licens
 This project is for educational and demonstration purposes only.
 
 👨‍💻 Author
-
 GitHub: https://github.com/Thrishack/Smart-Agriculture-support-System
-
-
----
-
-### ✅ Now it will:
-- Look **clean on GitHub**
-- Have proper **sections & spacing**
-- Not appear like a paragraph/story
-
----
-
-If you want next upgrade 🚀:
-- :contentReference[oaicite:0]{index=0}
-- :contentReference[oaicite:1]{index=1}
-- Or :contentReference[oaicite:2]{index=2}
