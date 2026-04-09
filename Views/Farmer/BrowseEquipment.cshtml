@@ -1,0 +1,70 @@
+@* Views/Farmer/BrowseEquipment.cshtml *@
+@model List<EquipmentListViewModel>
+@{
+    ViewData["Title"] = "Browse Equipment";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-tools me-2 text-success"></i>Browse Equipment</h4>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body py-3">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by name or description..." />
+            </div>
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    @foreach (var cat in Enum.GetValues<EquipmentCategory>())
+                    {
+                        <option value="@cat" selected="@(ViewBag.Category == cat.ToString() ? "selected" : null)">@cat</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-agri w-100"><i class="bi bi-search me-1"></i>Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>No equipment found matching your search.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0" onerror="this.style.display='none'" />
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="fw-bold mb-0">@item.Name</h6>
+                            <span class="badge bg-secondary">@item.Category</span>
+                        </div>
+                        <p class="text-muted small mb-2">@item.Description</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li><i class="bi bi-wrench me-1 text-success"></i><strong>Condition:</strong> @item.Condition</li>
+                            <li><i class="bi bi-calendar me-1 text-success"></i><strong>Available:</strong> @item.AvailableFrom.ToString("dd MMM") – @item.AvailableTo.ToString("dd MMM yyyy")</li>
+                            <li><i class="bi bi-geo-alt me-1 text-success"></i><strong>Location:</strong> @item.OwnerLocation</li>
+                            <li><i class="bi bi-person me-1 text-success"></i><strong>Owner:</strong> @item.OwnerName</li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a asp-action="RequestEquipment" asp-route-id="@item.Id" class="btn btn-agri btn-sm w-100">
+                                <i class="bi bi-send me-1"></i>Request Rental
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

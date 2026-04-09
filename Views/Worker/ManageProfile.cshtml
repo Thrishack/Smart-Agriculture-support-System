@@ -1,0 +1,69 @@
+@* Views/Worker/ManageProfile.cshtml *@
+@model WorkerProfileFormViewModel
+@{
+    ViewData["Title"] = "Manage Profile";
+    bool isEdit = Model.Id > 0;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header py-3">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-gear me-2"></i>@(isEdit ? "Edit Worker Profile" : "Create Worker Profile")
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="ManageProfile" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Skills" class="form-label fw-semibold"></label>
+                        <input asp-for="Skills" class="form-control" placeholder="e.g. Harvesting, Irrigation, Ploughing, Pesticide spraying" />
+                        <span asp-validation-for="Skills" class="text-danger small"></span>
+                        <div class="form-text">Separate multiple skills with commas</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Experience" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Experience" class="form-control" rows="3" placeholder="e.g. 5 years of paddy farming, 3 seasons of wheat harvesting..."></textarea>
+                        <span asp-validation-for="Experience" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DailyRate" class="form-label fw-semibold"></label>
+                        <input asp-for="DailyRate" class="form-control" placeholder="e.g. ₹500/day, ₹600/day + meals" />
+                        <span asp-validation-for="DailyRate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="AvailableFrom" class="form-label fw-semibold"></label>
+                            <input asp-for="AvailableFrom" type="date" class="form-control" />
+                            <span asp-validation-for="AvailableFrom" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AvailableTo" class="form-label fw-semibold"></label>
+                            <input asp-for="AvailableTo" type="date" class="form-control" />
+                            <span asp-validation-for="AvailableTo" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input asp-for="IsAvailable" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsAvailable" class="form-check-label fw-semibold">I am currently available for hire</label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-agri">
+                            <i class="bi bi-save me-1"></i>@(isEdit ? "Save Changes" : "Create Profile")
+                        </button>
+                        <a asp-action="Dashboard" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

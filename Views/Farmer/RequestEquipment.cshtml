@@ -1,0 +1,44 @@
+@* Views/Farmer/RequestEquipment.cshtml *@
+@model EquipmentRequestFormViewModel
+@{
+    ViewData["Title"] = "Request Equipment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header py-3">
+                <h5 class="mb-0"><i class="bi bi-send me-2"></i>Request: @Model.EquipmentName</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="RequestEquipment" method="post">
+                    <input type="hidden" asp-for="EquipmentId" />
+                    <input type="hidden" asp-for="EquipmentName" />
+
+                    <div class="mb-3">
+                        <label asp-for="RequestedFrom" class="form-label fw-semibold"></label>
+                        <input asp-for="RequestedFrom" type="date" class="form-control" />
+                        <span asp-validation-for="RequestedFrom" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RequestedTo" class="form-label fw-semibold"></label>
+                        <input asp-for="RequestedTo" type="date" class="form-control" />
+                        <span asp-validation-for="RequestedTo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Purpose" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Purpose" class="form-control" rows="3" placeholder="Describe how you plan to use this equipment..."></textarea>
+                        <span asp-validation-for="Purpose" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-agri"><i class="bi bi-send me-1"></i>Send Request</button>
+                        <a asp-action="BrowseEquipment" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

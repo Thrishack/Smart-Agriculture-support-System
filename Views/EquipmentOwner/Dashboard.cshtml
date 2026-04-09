@@ -1,0 +1,65 @@
+@* Views/EquipmentOwner/Dashboard.cshtml *@
+@{
+    ViewData["Title"] = "Equipment Owner Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0"><i class="bi bi-truck me-2 text-success"></i>Equipment Owner Dashboard</h3>
+        <p class="text-muted mb-0">Welcome, @ViewBag.UserName</p>
+    </div>
+    <a asp-action="AddEquipment" class="btn btn-agri"><i class="bi bi-plus-circle me-1"></i>Add Equipment</a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-sm-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">My Equipment Listings</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.MyEquipmentCount</h3>
+                </div>
+                <i class="bi bi-tools fs-2 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">Pending Requests</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.PendingRequests</h3>
+                </div>
+                <i class="bi bi-inbox fs-2 text-warning opacity-75"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header py-3"><h6 class="mb-0"><i class="bi bi-tools me-2"></i>Equipment</h6></div>
+            <div class="card-body d-flex flex-column gap-2 p-3">
+                <a asp-action="MyEquipment" class="btn btn-agri"><i class="bi bi-list-ul me-1"></i>View All Listings</a>
+                <a asp-action="AddEquipment" class="btn btn-outline-success"><i class="bi bi-plus me-1"></i>Add New Equipment</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header py-3"><h6 class="mb-0"><i class="bi bi-inbox me-2"></i>Requests</h6></div>
+            <div class="card-body d-flex flex-column gap-2 p-3">
+                <a asp-action="IncomingRequests" class="btn btn-agri"><i class="bi bi-inbox me-1"></i>Incoming Requests</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header py-3"><h6 class="mb-0"><i class="bi bi-clock-history me-2"></i>History</h6></div>
+            <div class="card-body d-flex flex-column gap-2 p-3">
+                <a asp-action="BookingHistory" class="btn btn-agri"><i class="bi bi-clock-history me-1"></i>Booking History</a>
+            </div>
+        </div>
+    </div>
+</div>

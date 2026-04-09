@@ -1,0 +1,57 @@
+@* Views/Worker/WorkHistory.cshtml *@
+@model List<WorkerRequestListViewModel>
+@{
+    ViewData["Title"] = "Work History";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-clock-history me-2 text-success"></i>Work History</h4>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>No completed work history yet.</div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Farmer</th>
+                            <th>Location</th>
+                            <th>Work Period</th>
+                            <th>Task</th>
+                            <th>Status</th>
+                            <th>Responded</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@r.FarmerName</td>
+                                <td class="small text-muted">@r.FarmerLocation</td>
+                                <td class="small">@r.WorkStartDate.ToString("dd MMM") – @r.WorkEndDate.ToString("dd MMM yyyy")</td>
+                                <td class="small text-muted">@r.TaskDescription</td>
+                                <td>
+                                    @if (r.Status == RequestStatus.Approved)
+                                    {
+                                        <span class="badge badge-approved">Accepted</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-rejected">Declined</span>
+                                    }
+                                </td>
+                                <td class="small text-muted">@r.RespondedAt?.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

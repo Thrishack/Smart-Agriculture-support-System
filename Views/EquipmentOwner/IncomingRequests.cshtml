@@ -1,0 +1,78 @@
+@* Views/EquipmentOwner/IncomingRequests.cshtml *@
+@model List<EquipmentRequestListViewModel>
+@{
+    ViewData["Title"] = "Incoming Requests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-inbox me-2 text-success"></i>Incoming Equipment Requests</h4>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>No requests yet.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var r in Model)
+        {
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-1">@r.EquipmentName</h6>
+                                <small class="text-muted"><i class="bi bi-person me-1"></i>@r.FarmerName — @r.FarmerLocation</small>
+                            </div>
+                            @if (r.Status == RequestStatus.Pending)
+                            {
+                                <span class="badge badge-pending">Pending</span>
+                            }
+                            else if (r.Status == RequestStatus.Approved)
+                            {
+                                <span class="badge badge-approved">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-rejected">Rejected</span>
+                            }
+                        </div>
+
+                        <ul class="list-unstyled small mb-3">
+                            <li><i class="bi bi-calendar me-1 text-success"></i><strong>Period:</strong> @r.RequestedFrom.ToString("dd MMM yyyy") – @r.RequestedTo.ToString("dd MMM yyyy")</li>
+                            <li><i class="bi bi-card-text me-1 text-success"></i><strong>Purpose:</strong> @r.Purpose</li>
+                            <li><i class="bi bi-clock me-1 text-success"></i><strong>Requested:</strong> @r.RequestedAt.ToString("dd MMM yyyy HH:mm")</li>
+                        </ul>
+
+                        @if (r.Status == RequestStatus.Pending)
+                        {
+                            <div class="d-flex gap-2">
+                                <form asp-action="RespondRequest" method="post" class="flex-grow-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <input type="hidden" name="action" value="approve" />
+                                    <button type="submit" class="btn btn-success btn-sm w-100">
+                                        <i class="bi bi-check-circle me-1"></i>Approve
+                                    </button>
+                                </form>
+                                <form asp-action="RespondRequest" method="post" class="flex-grow-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <input type="hidden" name="action" value="reject" />
+                                    <button type="submit" class="btn btn-danger btn-sm w-100">
+                                        <i class="bi bi-x-circle me-1"></i>Reject
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                        else
+                        {
+                            <small class="text-muted">Responded: @r.RespondedAt?.ToString("dd MMM yyyy HH:mm")</small>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

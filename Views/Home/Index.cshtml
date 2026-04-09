@@ -1,0 +1,42 @@
+@* Views/Home/Index.cshtml *@
+@{
+    ViewData["Title"] = "Welcome";
+    Layout = "_Layout";
+}
+
+<div class="hero-section rounded-3 mb-5">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold mb-3"><i class="bi bi-tree-fill me-2"></i>Smart Agriculture Support System</h1>
+        <p class="lead mb-4">Connecting farmers with equipment owners and skilled workers across your region.</p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-3">
+            <i class="bi bi-person-plus me-1"></i>Get Started
+        </a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 text-center">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="mb-3"><i class="bi bi-person-workspace" style="font-size:3rem;color:var(--agri-green)"></i></div>
+            <h5 class="fw-bold">Farmers</h5>
+            <p class="text-muted">Browse available equipment and skilled workers. Send hire requests and track all your bookings in one place.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="mb-3"><i class="bi bi-truck" style="font-size:3rem;color:var(--agri-green)"></i></div>
+            <h5 class="fw-bold">Equipment Owners</h5>
+            <p class="text-muted">List your tractors, tools, and vehicles. Approve or reject rental requests and manage your booking history.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="mb-3"><i class="bi bi-people-fill" style="font-size:3rem;color:var(--agri-green)"></i></div>
+            <h5 class="fw-bold">Workers</h5>
+            <p class="text-muted">Create a skill profile, set your availability, and accept hire requests from farmers in your area.</p>
+        </div>
+    </div>
+</div>

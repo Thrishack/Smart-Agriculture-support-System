@@ -1,0 +1,91 @@
+@* Views/Farmer/Dashboard.cshtml *@
+@{
+    ViewData["Title"] = "Farmer Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0"><i class="bi bi-person-workspace me-2 text-success"></i>Farmer Dashboard</h3>
+        <p class="text-muted mb-0">Welcome, @ViewBag.UserName</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">Available Equipment</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.EquipmentCount</h3>
+                </div>
+                <i class="bi bi-tools fs-2 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">Available Workers</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.WorkerCount</h3>
+                </div>
+                <i class="bi bi-people-fill fs-2 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">Equipment Requests</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.MyEquipmentRequests</h3>
+                </div>
+                <i class="bi bi-list-check fs-2 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted small mb-1">Worker Requests</p>
+                    <h3 class="fw-bold mb-0">@ViewBag.MyWorkerRequests</h3>
+                </div>
+                <i class="bi bi-person-lines-fill fs-2 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header py-3">
+                <h6 class="mb-0"><i class="bi bi-tools me-2"></i>Equipment</h6>
+            </div>
+            <div class="card-body d-flex flex-column gap-2 p-3">
+                <a asp-action="BrowseEquipment" class="btn btn-agri">
+                    <i class="bi bi-search me-1"></i>Browse Available Equipment
+                </a>
+                <a asp-action="MyEquipmentRequests" class="btn btn-outline-secondary">
+                    <i class="bi bi-clock-history me-1"></i>My Equipment Requests
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header py-3">
+                <h6 class="mb-0"><i class="bi bi-people me-2"></i>Workers</h6>
+            </div>
+            <div class="card-body d-flex flex-column gap-2 p-3">
+                <a asp-action="BrowseWorkers" class="btn btn-agri">
+                    <i class="bi bi-search me-1"></i>Browse Available Workers
+                </a>
+                <a asp-action="MyWorkerRequests" class="btn btn-outline-secondary">
+                    <i class="bi bi-clock-history me-1"></i>My Worker Requests
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
